@@ -1723,6 +1723,7 @@ var GROUPS=[
   {id:'scales',name:'Tonleitern',modes:[['smap','Karte'],['tscales','Theorie'],['sfind','Finden',true],['sname','Erkennen',true],['splay','Ab Grundton',true],['splay2','Wechselton',true]]},
   {id:'chords',name:'Akkorde',modes:[['cmap','Karte'],['cdeg','Stufen'],['tchords','Theorie'],['cbuild','Bauen',true],['cstep','Stufe',true],['cfind','Greifen',true],['cname','Erkennen',true],['cplay','Spielen',true]]},
   {id:'tune',name:'Stimmen',hidden:true,modes:[['tune','Stimmen']]}, // Stimmgerät: Stimmgabel-Knopf oben rechts statt Reiter
+  {id:'songs',name:'Songs',modes:[['songs','Songs']]}, // eigene Seite songs.html (Akkord-Player), der Reiter verlinkt nur dorthin
   {id:'stats',name:'Statistik',modes:[['stats','Statistik']]}
 ];
 var VIEWS={tnotes:viewTheoryNotes,tscales:viewTheoryScales,tchords:viewTheoryChords,path:viewPath,cdeg:viewChordDeg,cbuild:viewChordBuild,cstep:viewChordStep,map:viewMap,find:viewFind,name:viewName,cmap:viewChordMap,cfind:viewChordFind,cname:viewChordName,cplay:viewChordPlay,
@@ -1783,6 +1784,7 @@ function next(){newForMode();state.mic.stable=0;state.mic.cool=Date.now()+1200;r
 function handle(el){
   var act=el.getAttribute('data-act'),v=el.getAttribute('data-v');
   var q=state.q,I=INSTR[state.inst];
+  if(act==='grp'&&v==='songs'){location.href='songs.html';return;}
   if(act==='tab'||act==='grp'){
     if(state.mic.on)stopMic();
     var mode=act==='tab'?v:(state.gm[v]||GROUPS.filter(function(x){return x.id===v;})[0].modes[0][0]); // Gruppe: zuletzt benutzte Unterseite
